@@ -1,0 +1,191 @@
+/* 数学小乐园 · 站点共享样式
+   与 App 主题一致：奶油底 + 主题粉，圆角卡片，移动端优先 */
+:root {
+  --pink: #FF9EC4;
+  --pink-deep: #E0559A;
+  --cream: #FFF9F2;
+  --ink: #4A3B32;
+  --ink-soft: #8A7A6E;
+  --ink-light: #9B8C7F;
+  --white: #FFFFFF;
+  --line: #F0E4DA;
+  --shadow: 0 8px 28px rgba(224, 85, 154, .10);
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+a { color: var(--pink-deep); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 顶部导航 */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255, 249, 242, .92);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 960px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); font-size: 19px; }
+.brand:hover { text-decoration: none; }
+.brand .logo {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 20px; box-shadow: var(--shadow);
+}
+.nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.nav-links a { color: var(--ink-soft); font-size: 15px; font-weight: 600; }
+.nav-links a:hover { color: var(--pink-deep); text-decoration: none; }
+.nav-links a.active { color: var(--pink-deep); }
+
+/* 通用容器 */
+.container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 760px; }
+
+/* 按钮 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 0 28px; border-radius: 999px;
+  font-size: 16px; font-weight: 700; border: none; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary { background: var(--pink); color: #fff; box-shadow: 0 6px 18px rgba(255, 158, 196, .45); }
+.btn-primary:hover { transform: translateY(-2px); text-decoration: none; box-shadow: 0 10px 24px rgba(255, 158, 196, .55); }
+.btn-outline { background: #fff; color: var(--pink-deep); border: 2px solid var(--pink); }
+.btn-outline:hover { text-decoration: none; background: #FFF3F8; }
+
+/* Hero */
+.hero { text-align: center; padding: 72px 20px 56px; }
+.hero .big-emoji { font-size: 68px; line-height: 1; }
+.hero h1 {
+  font-size: clamp(32px, 6vw, 50px); font-weight: 900; margin: 18px 0 12px;
+  letter-spacing: -.5px;
+}
+.hero h1 .accent { color: var(--pink-deep); }
+.hero p.sub { font-size: clamp(16px, 3vw, 19px); color: var(--ink-soft); max-width: 620px; margin: 0 auto 30px; }
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-note { margin-top: 16px; font-size: 13px; color: var(--ink-light); }
+
+/* 区块 */
+section { padding: 44px 0; }
+.section-title { font-size: clamp(24px, 4vw, 32px); font-weight: 900; text-align: center; margin-bottom: 8px; }
+.section-sub { text-align: center; color: var(--ink-soft); margin-bottom: 36px; }
+
+/* 卡片网格 */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 26px 22px;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.card .icon { font-size: 34px; margin-bottom: 12px; }
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+.card p { color: var(--ink-soft); font-size: 15px; }
+
+/* 游戏清单 */
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.game {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px 12px; text-align: center; box-shadow: var(--shadow);
+}
+.game .g-emoji { font-size: 30px; }
+.game .g-name { font-weight: 700; font-size: 15px; margin-top: 6px; }
+.free-tag {
+  display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700;
+  color: var(--pink-deep); background: #FFF0F6; padding: 2px 10px; border-radius: 999px;
+}
+
+/* 价格卡 */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 680px; margin: 0 auto; }
+.plan { background: #fff; border-radius: var(--radius); padding: 28px; border: 2px solid var(--line); box-shadow: var(--shadow); position: relative; }
+.plan.featured { border-color: var(--pink); }
+.plan .badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--pink-deep); color: #fff; font-size: 12px; font-weight: 700;
+  padding: 4px 16px; border-radius: 999px; white-space: nowrap;
+}
+.plan h3 { font-size: 20px; margin-bottom: 10px; }
+/* 价格可调，官网不写死数字；用小号说明标签，避免占位文案抢视觉焦点 */
+.plan .price-note {
+  display: inline-block;
+  background: #FFF3F8;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin: 4px 0 2px;
+  line-height: 1.6;
+}
+.plan ul { list-style: none; margin: 18px 0 0; }
+.plan li { padding: 7px 0 7px 26px; position: relative; color: var(--ink-soft); font-size: 15px; }
+.plan li::before { content: "✅"; position: absolute; left: 0; }
+
+/* 文档页（隐私/条款/支持） */
+.doc { padding: 44px 0 72px; }
+.doc-head { text-align: center; margin-bottom: 36px; }
+.doc-head h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 900; }
+.doc-head .updated { color: var(--ink-light); font-size: 14px; margin-top: 8px; }
+.doc-body {
+  background: #fff; border-radius: var(--radius); padding: 36px 40px;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+}
+.doc-body h2 {
+  font-size: 21px; font-weight: 800; margin: 32px 0 12px; padding-bottom: 8px;
+  border-bottom: 2px solid #FFF0F6;
+}
+.doc-body h2:first-child { margin-top: 0; }
+.doc-body h3 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; }
+.doc-body p, .doc-body li { color: #5C4E44; font-size: 15.5px; }
+.doc-body p { margin: 10px 0; }
+.doc-body ul, .doc-body ol { margin: 10px 0 10px 24px; }
+.doc-body li { margin: 6px 0; }
+.doc-body strong { color: var(--ink); }
+.doc-body .callout {
+  background: #FFF6FA; border-left: 4px solid var(--pink);
+  border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 18px 0;
+}
+.doc-body a { word-break: break-all; }
+.doc-body .contact-box {
+  background: #FFF9F2; border-radius: 14px; padding: 18px 22px; margin-top: 16px;
+}
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { margin: 0 0 6px; font-size: 17px; color: var(--pink-deep); }
+.faq-item p { margin: 0; color: #5C4E44; }
+
+/* 页脚 */
+.site-footer {
+  border-top: 1px solid var(--line); padding: 30px 20px 40px; text-align: center;
+  color: var(--ink-light); font-size: 14px;
+}
+.site-footer .links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.site-footer a { color: var(--ink-soft); }
+.site-footer a:hover { color: var(--pink-deep); }
+
+@media (max-width: 600px) {
+  .nav-inner { padding: 12px 16px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 13px; }
+  .hero { padding: 52px 20px 40px; }
+  .doc-body { padding: 24px 20px; }
+  section { padding: 34px 0; }
+}
