@@ -6,80 +6,119 @@
 <title>技术支持 · 宝宝数学小乐园</title>
 <meta name="description" content="宝宝数学小乐园技术支持与常见问题：订阅、恢复购买、语音、数据备份等。">
 <link rel="stylesheet" href="styles.css">
+<style>
+.lang-btn{margin-left:10px;padding:4px 14px;border:1px solid #d0d4dc;border-radius:999px;background:#fff;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}
+.lang-btn:hover{border-color:#5b8def;color:#5b8def}
+</style>
+<script>
+(function(){
+  var T={
+    zh:{title:"技术支持 · 宝宝数学小乐园",desc:"宝宝数学小乐园技术支持与常见问题：订阅、恢复购买、语音、数据备份等。"},
+    en:{title:"Support · Baby Math Paradise",desc:"Baby Math Paradise support and FAQ: subscriptions, restoring purchases, read-aloud voice, data backup, and more."}
+  };
+  function apply(lang){
+    document.documentElement.lang=lang==="en"?"en":"zh-CN";
+    document.title=T[lang].title;
+    var m=document.querySelector('meta[name="description"]');
+    if(m)m.setAttribute("content",T[lang].desc);
+    document.querySelectorAll("[data-en-html]").forEach(function(el){
+      if(el.dataset.zh===undefined)el.dataset.zh=el.innerHTML;
+      el.innerHTML=lang==="en"?el.dataset.enHtml:el.dataset.zh;
+    });
+    document.querySelectorAll(".lang-btn").forEach(function(b){b.textContent=lang==="en"?"中文":"EN";});
+    try{localStorage.setItem("siteLang",lang);}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem("siteLang");}catch(e){}
+  apply(saved||((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en"));
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(t&&t.classList&&t.classList.contains("lang-btn")){
+      apply(document.documentElement.lang==="zh-CN"?"en":"zh");
+    }
+  });
+})();
+</script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="nav-inner">
-    <a class="brand" href="index.html"><span class="logo"><img src="app-icon.png" alt="宝宝数学小乐园图标"></span><span>宝宝数学小乐园</span></a>
+    <a class="brand" href="index.html"><span class="logo"><img src="app-icon.png" alt="宝宝数学小乐园图标"></span><span data-en-html="Baby Math Paradise">宝宝数学小乐园</span></a>
     <nav class="nav-links">
-      <a href="index.html">首页</a>
-      <a href="terms.html">使用条款</a>
-      <a href="support.html" class="active">技术支持</a>
-      <a href="privacy.html">隐私政策</a>
+      <a href="index.html" data-en-html="Home">首页</a>
+      <a href="terms.html" data-en-html="Terms of Use">使用条款</a>
+      <a href="support.html" class="active" data-en-html="Support">技术支持</a>
+      <a href="privacy.html" data-en-html="Privacy Policy">隐私政策</a>
+      <button class="lang-btn" type="button">EN</button>
     </nav>
   </div>
 </header>
 
 <main class="container narrow doc">
   <div class="doc-head">
-    <h1>技术支持</h1>
-    <p class="updated">遇到问题？这里也许有答案</p>
+    <h1 data-en-html="Support">技术支持</h1>
+    <p class="updated" data-en-html="Having trouble? You may find the answer here">遇到问题？这里也许有答案</p>
   </div>
 
   <div class="doc-body">
 
-    <div class="callout">
+    <div class="callout" data-en-html="This App runs entirely on your device. If something goes wrong, <strong>restarting or reinstalling the App</strong> usually resolves most issues. Please note: uninstalling the App will erase local progress.">
       本 App 完全在您的设备上运行。遇到问题时，<strong>重启 App 或重新安装</strong>通常能解决大部分情况。请注意：卸载 App 会清除本地存档。
     </div>
 
-    <h2>常见问题</h2>
+    <h2 data-en-html="Frequently Asked Questions">常见问题</h2>
 
     <div class="faq-item">
-      <h3>Q：如何取消订阅？</h3>
-      <p>在 iPhone 上打开「设置 → 点击顶部您的姓名 → 订阅 → 宝宝数学小乐园」，选择取消。取消后已付周期仍可用到到期，到期后自动恢复免费版。App 内无法直接取消，因为订阅由 Apple 管理。</p>
+      <h3 data-en-html="Q: How do I cancel my subscription?">Q：如何取消订阅？</h3>
+      <p data-en-html="On your iPhone, open &quot;Settings &gt; [your name] &gt; Subscriptions &gt; Baby Math Paradise&quot; and cancel there. Access continues until the end of the period you already paid for, then the App reverts to the free version. Subscription cancellation is managed by Apple and is not available inside the App.">在 iPhone 上打开「设置 → 点击顶部您的姓名 → 订阅 → 宝宝数学小乐园」，选择取消。取消后已付周期仍可用到到期，到期后自动恢复免费版。App 内无法直接取消，因为订阅由 Apple 管理。</p>
     </div>
 
     <div class="faq-item">
-      <h3>Q：换了手机 / 重装 App，PRO 权益还在吗？</h3>
-      <p>在的。在付费墙底部点击「恢复购买」，系统会通过您的 Apple ID 找回订阅记录。请使用当初购买时的同一个 Apple ID 登录。</p>
+      <h3 data-en-html="Q: I switched to a new phone / reinstalled the App. Is my PRO access still there?">Q：换了手机 / 重装 App，PRO 权益还在吗？</h3>
+      <p data-en-html="Yes. Tap &quot;Restore Purchases&quot; at the bottom of the paywall, and the system will retrieve your subscription via your Apple ID. Make sure you are signed in with the same Apple ID used for the original purchase.">在的。在付费墙底部点击「恢复购买」，系统会通过您的 Apple ID 找回订阅记录。请使用当初购买时的同一个 Apple ID 登录。</p>
     </div>
 
     <div class="faq-item">
-      <h3>Q：点了恢复购买没反应？</h3>
-      <p>请确认：① 使用的是购买时的 Apple ID；② 设备网络正常；③ 订阅未过期。如仍失败，请稍后再试或通过下方邮箱联系我们。</p>
+      <h3 data-en-html="Q: Restore Purchases doesn't seem to do anything?">Q：点了恢复购买没反应？</h3>
+      <p data-en-html="Please check: (1) you are using the Apple ID that made the purchase; (2) the device is online; (3) the subscription has not expired. If it still fails, try again later or contact us via the email below.">请确认：① 使用的是购买时的 Apple ID；② 设备网络正常；③ 订阅未过期。如仍失败，请稍后再试或通过下方邮箱联系我们。</p>
     </div>
 
     <div class="faq-item">
-      <h3>Q：语音读题没有声音？</h3>
-      <p>请检查：① 设备侧边静音键——App 已做适配，静音下仍可朗读，但系统音量请勿调至最低；② 家长中心里的语音开关是否关闭；③ 重启 App。若设备缺少中文语音包，可在「设置 → 辅助功能 → 朗读内容 → 声音 → 中文」中下载增强音色。</p>
+      <h3 data-en-html="Q: The read-aloud voice doesn't speak?">Q：语音读题没有声音？</h3>
+      <p data-en-html="Please check: (1) the device's side mute switch — the App is designed to keep reading even when muted, but make sure the system volume isn't at zero; (2) whether the voice toggle in the Parent Center has been turned off; (3) restart the App. If your device lacks a voice for the current language, you can download an enhanced voice under &quot;Settings &gt; Accessibility &gt; Spoken Content &gt; Voices&quot;.">请检查：① 设备侧边静音键——App 已做适配，静音下仍可朗读，但系统音量请勿调至最低；② 家长中心里的语音开关是否关闭；③ 重启 App。若设备缺少当前语言的语音包，可在「设置 → 辅助功能 → 朗读内容 → 声音」中下载增强音色。</p>
     </div>
 
     <div class="faq-item">
-      <h3>Q：孩子的学习数据会上传吗？换设备能同步吗？</h3>
-      <p>不会上传。所有数据仅保存在当前设备本地，出于隐私保护设计，暂不支持跨设备同步。卸载 App 会导致数据丢失，请留意。</p>
+      <h3 data-en-html="Q: How do I switch the App's language?">Q：如何切换 App 的语言？</h3>
+      <p data-en-html="The App supports English and Simplified Chinese. Open the Parent Center (passcode protected) and tap the language card to switch instantly — all text and the read-aloud voice follow right away. On first launch, the App also asks for your preferred language.">App 支持简体中文和英文。打开家长中心（有密码保护），点击语言卡片即可即时切换——页面文字与语音读题会马上跟随。首次启动 App 时也会请您选择语言。</p>
     </div>
 
     <div class="faq-item">
-      <h3>Q：支持哪些系统版本和设备？</h3>
-      <p>支持 iOS 17 及以上的 iPhone 和 iPad。低版本系统无法安装。</p>
+      <h3 data-en-html="Q: Is my child's learning data uploaded? Can it sync across devices?">Q：孩子的学习数据会上传吗？换设备能同步吗？</h3>
+      <p data-en-html="No data is uploaded. All data stays on the current device by design, for privacy. Cross-device sync is not supported at the moment. Uninstalling the App will erase local data, so please keep that in mind.">不会上传。所有数据仅保存在当前设备本地，出于隐私保护设计，暂不支持跨设备同步。卸载 App 会导致数据丢失，请留意。</p>
     </div>
 
     <div class="faq-item">
-      <h3>Q：免费版能玩哪些游戏？</h3>
-      <p>免费版可直接游玩「趣味数数、比较大小、认识图形、加法乐园、找规律」等基础游戏；PRO 会员解锁全部 13 个游戏、进阶题库、完整学习报告与多档案。</p>
+      <h3 data-en-html="Q: Which system versions and devices are supported?">Q：支持哪些系统版本和设备？</h3>
+      <p data-en-html="iPhone and iPad running iOS 17 or later. Older system versions cannot install the App.">支持 iOS 17 及以上的 iPhone 和 iPad。低版本系统无法安装。</p>
     </div>
 
     <div class="faq-item">
-      <h3>Q：遇到闪退或显示异常怎么办？</h3>
-      <p>请先尝试完全退出 App 后重新打开；若问题持续，请卸载重装（注意会清除本地存档）。仍无法解决请通过下方邮箱反馈，并尽量附上设备型号、iOS 版本与问题描述。</p>
+      <h3 data-en-html="Q: Which games are free?">Q：免费版能玩哪些游戏？</h3>
+      <p data-en-html="The free version includes &quot;Counting Fun, Compare Sizes, Learn Shapes, Addition Land, Patterns&quot; and other basic games; PRO unlocks all 13 games, the advanced question bank, full learning reports, and multiple child profiles.">免费版可直接游玩「趣味数数、比较大小、认识图形、加法乐园、找规律」等基础游戏；PRO 会员解锁全部 13 个游戏、进阶题库、完整学习报告与多档案。</p>
     </div>
 
-    <h2>联系我们</h2>
-    <p>如果以上没有解决您的问题，欢迎来信，我们会尽快回复。</p>
+    <div class="faq-item">
+      <h3 data-en-html="Q: The App crashed or something looks wrong. What should I do?">Q：遇到闪退或显示异常怎么办？</h3>
+      <p data-en-html="First, fully quit the App and reopen it. If the problem persists, reinstall the App (note that this erases local progress). If it still isn't resolved, please email us with your device model, iOS version, and a description of the issue.">请先尝试完全退出 App 后重新打开；若问题持续，请卸载重装（注意会清除本地存档）。仍无法解决请通过下方邮箱反馈，并尽量附上设备型号、iOS 版本与问题描述。</p>
+    </div>
+
+    <h2 data-en-html="Contact Us">联系我们</h2>
+    <p data-en-html="If none of the above solves your problem, feel free to email us — we'll reply as soon as we can.">如果以上没有解决您的问题，欢迎来信，我们会尽快回复。</p>
     <div class="contact-box">
-      <p><strong>邮箱：</strong><a href="mailto:yctou2026@163.com">yctou2026@163.com</a></p>
-      <p><strong>相关页面：</strong><a href="privacy.html">隐私政策</a> · <a href="terms.html">使用条款</a></p>
+      <p><strong data-en-html="Email:">邮箱：</strong><a href="mailto:yctou2026@163.com">yctou2026@163.com</a></p>
+      <p><strong data-en-html="Related pages:">相关页面：</strong><a href="privacy.html" data-en-html="Privacy Policy">隐私政策</a> · <a href="terms.html" data-en-html="Terms of Use">使用条款</a></p>
     </div>
 
   </div>
@@ -87,12 +126,12 @@
 
 <footer class="site-footer">
   <div class="links">
-    <a href="privacy.html">隐私政策</a>
-    <a href="terms.html">使用条款</a>
-    <a href="support.html">技术支持</a>
-    <a href="index.html">回到首页</a>
+    <a href="privacy.html" data-en-html="Privacy Policy">隐私政策</a>
+    <a href="terms.html" data-en-html="Terms of Use">使用条款</a>
+    <a href="support.html" data-en-html="Support">技术支持</a>
+    <a href="index.html" data-en-html="Back to Home">回到首页</a>
   </div>
-  <p>© 2026 宝宝数学小乐园 · 为小朋友用心制作</p>
+  <p data-en-html="© 2026 Baby Math Paradise · Made with care for little learners">© 2026 宝宝数学小乐园 · 为小朋友用心制作</p>
 </footer>
 
 </body>
